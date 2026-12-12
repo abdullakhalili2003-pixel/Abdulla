@@ -12,8 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip clean project
-        run: unzip -o "$(ls *.zip | head -n 1)" -x ".github/*"
+      - name: Unzip & Fix KhaliliWidgetProvider
+        run: |
+          unzip -o "$(ls *.zip | head -n 1)" -x ".github/*"
+          sed -i 's/EXTRA_SPEAK_TEXT, card\.front/EXTRA_SPEAK_TEXT, card!!.front/g; s/EXTRA_SPEAK_SECTION, card\.sectionName/EXTRA_SPEAK_SECTION, card!!.sectionName/g' app/src/main/java/com/khalili/app/KhaliliWidgetProvider.kt
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
